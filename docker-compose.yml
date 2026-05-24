@@ -1,0 +1,35 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    image: fs-exercise-backend
+    container_name: fs-exercise-backend
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      SEED_PATH: /app/data/seed.json
+      CORS_ORIGIN: http://localhost:3000
+      TRANSITION_TO_RUNNING_SECONDS: "1.0"
+      TRANSITION_TO_TERMINAL_SECONDS: "1.0"
+      NODE_ENV: production
+    volumes:
+      - ./data:/app/data:ro
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_BACKEND_URL: http://localhost:8000
+    image: fs-exercise-frontend
+    container_name: fs-exercise-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_BACKEND_URL: http://localhost:8000
+      NODE_ENV: production
+      PORT: "3000"
+    depends_on:
+      - backend
+    restart: unless-stopped

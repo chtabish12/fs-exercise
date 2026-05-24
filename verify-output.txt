@@ -1,0 +1,24 @@
+
+Running 19 tests using 1 worker
+
+  ✓   1 [chromium] › verify.spec.ts:116:7 › Full-Stack Exercise Verification › 1. backend /health responds 200 (27ms)
+  ✓   2 [chromium] › verify.spec.ts:120:7 › Full-Stack Exercise Verification › 2. /login with empty token shows login-error and stays on /login (549ms)
+  ✓   3 [chromium] › verify.spec.ts:127:7 › Full-Stack Exercise Verification › 3. /login with valid token routes to / and shows job-list (321ms)
+  ✓   4 [chromium] › verify.spec.ts:133:7 › Full-Stack Exercise Verification › 4. submit a valid job → row appears in job-list (369ms)
+  ✓   5 [chromium] › verify.spec.ts:145:7 › Full-Stack Exercise Verification › 5. submitted job transitions to COMPLETED via live updates (no reload) (2.5s)
+  ✓   6 [chromium] › verify.spec.ts:159:7 › Full-Stack Exercise Verification › 6. asset-fault submission transitions to FAILED via live updates (2.4s)
+  ✓   7 [chromium] › verify.spec.ts:173:7 › Full-Stack Exercise Verification › 7. FAILED job row shows non-empty job-error element (2.5s)
+  ✓   8 [chromium] › verify.spec.ts:191:7 › Full-Stack Exercise Verification › 8. unknown asset_id → server validation error shown in create-job-error (376ms)
+  ✓   9 [chromium] › verify.spec.ts:204:7 › Full-Stack Exercise Verification › 9. start_time in the past → server validation error shown (365ms)
+  ✓  10 [chromium] › verify.spec.ts:220:7 › Full-Stack Exercise Verification › 10. duration < 15 min → server validation error shown (361ms)
+  ✓  11 [chromium] › verify.spec.ts:233:7 › Full-Stack Exercise Verification › 11. malformed timestamp → server validation error shown (361ms)
+  ✓  12 [chromium] › verify.spec.ts:245:7 › Full-Stack Exercise Verification › 12. logout clears stored token and routes back to /login (316ms)
+  ✓  13 [chromium] › verify.spec.ts:253:7 › Full-Stack Exercise Verification › 13. token persists across page reload (336ms)
+  ✓  14 [chromium] › verify.spec.ts:260:7 › Full-Stack Exercise Verification › 14. Bob's job list does not include Alice's jobs (HTTP scoping) (526ms)
+  ✓  15 [chromium] › verify.spec.ts:287:7 › Full-Stack Exercise Verification › 15. Bob's UI does not receive Alice's Socket.IO updates (2.6s)
+  ✓  16 [chromium] › verify.spec.ts:317:7 › Full-Stack Exercise Verification › 16. newest-first ordering: most recent submission appears at the top (375ms)
+  ✓  17 [chromium] › verify.spec.ts:335:7 › Full-Stack Exercise Verification › 17. backend rejects /api/jobs without bearer (401) (5ms)
+  ✓  18 [chromium] › verify.spec.ts:340:7 › Full-Stack Exercise Verification › 18. backend rejects /api/jobs with invalid bearer (401) (3ms)
+  ✓  19 [chromium] › verify.spec.ts:347:7 › Full-Stack Exercise Verification › 19. backend returns 200 and an array on /api/jobs with valid bearer (4ms)
+
+  19 passed (15.1s)
